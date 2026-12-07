@@ -7,17 +7,17 @@ public class Day1 {
     public static void main(String[] args) {
         int total = 1;
         List<Integer> numList = new ArrayList<>();
-        var numFile = new File("NumbersDay1.txt");
+        var numFile = new File("Day1/NumbersDay1.txt");
         try (var sc = new Scanner(numFile)){
 
             while (sc.hasNext()) {
                 numList.add(sc.nextInt());
             }
+            for(int value: findLeastCommonInts(numList)){
+            total *= value;
+            }
             }catch(FileNotFoundException f){
                 System.out.println("Nah");
-            }
-            for(int value: findLeastCommonInts(numList)){
-                total *= value;
             }
             System.out.println(total);
     }
